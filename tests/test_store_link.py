@@ -66,3 +66,10 @@ def test_bad_codes_never_reach_the_store(client, code):
 def test_not_reachable_through_a_tunnel(client):
     r = client.get("/store-link", params={"code": _code()}, headers={"cf-ray": "abc"})
     assert r.status_code == 403
+
+
+def test_pages_carry_the_artwork_and_load_nothing_remote(client):
+    page = client.get("/store-link", params={"code": _code()})
+    assert "url(data:image/webp;base64," in page.text
+    assert "img-src data:" in page.headers["content-security-policy"]
+    assert "src=" not in page.text and "@import" not in page.text

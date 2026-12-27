@@ -19,6 +19,7 @@ if str(_ROOT) not in sys.path:
     sys.path.insert(0, str(_ROOT))
 
 from vault.runtime_defaults import apply_dev_entitlement_default  # noqa: E402
+from vault.updates import VAULT_APP_VERSION  # noqa: E402
 
 apply_dev_entitlement_default()
 
@@ -2220,8 +2221,10 @@ class VaultTrayApp(tk.Tk):
         )
         bind_chrome_tooltip(self.pin_btn, "Pin", colors=PC)
 
+        badge_row = tk.Frame(head, bg=PC["bg"])
+        badge_row.pack(anchor="w", pady=(6, 0))
         badge = tk.Label(
-            head,
+            badge_row,
             text="SUITE",
             bg="#1f1830",
             fg=PC["violet"],
@@ -2229,7 +2232,14 @@ class VaultTrayApp(tk.Tk):
             padx=6,
             pady=1,
         )
-        badge.pack(anchor="w", pady=(6, 0))
+        badge.pack(side="left")
+        tk.Label(
+            badge_row,
+            text=f"Version {VAULT_APP_VERSION}",
+            bg=PC["bg"],
+            fg=PC["muted"],
+            font=ui_font(8),
+        ).pack(side="left", padx=(8, 0))
         self.status = ttk.Label(head, text="Checking Vault service…", style="Muted.TLabel")
         self.status.pack(anchor="w", pady=(6, 0))
 
