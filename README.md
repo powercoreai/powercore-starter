@@ -49,6 +49,12 @@ terminal, then pick it in Vincent's provider list.
 
 Save a `FIRECRAWL_API_KEY` (or `PERPLEXITY_API_KEY`) in the Vault to turn on web search.
 
+## Connect to a powercore.app account (optional)
+
+Research Desk and Second Brain on powercore.app need Vault. Start Vault, sign in on
+[your account page](https://powercore.app/account/) and choose **Connect Vault**. A page from your own
+Vault opens and asks you to confirm. It tells powercore.app that Vault is installed; your keys are not sent.
+
 ## Settings
 
 Optional environment variables are listed in [`.env.example`](.env.example) (data folder, port,

@@ -114,6 +114,10 @@ async def _host_allowlist(request: Request, call_next):
 _OWN_ORIGINS = (f"http://127.0.0.1:{DEFAULT_PORT}", f"http://localhost:{DEFAULT_PORT}")
 _PAIR_OPEN = ("/health", "/v1/bridge/pair/request", "/v1/bridge/pair/status/")
 
+from daemon.store_link import build_router as _store_link_router  # noqa: E402
+
+app.include_router(_store_link_router(_OWN_ORIGINS))
+
 
 @app.middleware("http")
 async def _browser_pairing_guard(request: Request, call_next):
