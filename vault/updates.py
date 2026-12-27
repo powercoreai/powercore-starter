@@ -13,7 +13,7 @@ from typing import Any
 from vault.paths import ensure_dirs, powercore_root
 
 DEFAULT_LATEST_URL = "https://powercore.app/data/vault-latest.json"
-VAULT_APP_VERSION = "0.1.4"
+VAULT_APP_VERSION = "0.1.5"
 _CHECK_COOLDOWN_S = 24 * 60 * 60
 
 
