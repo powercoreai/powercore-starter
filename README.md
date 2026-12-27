@@ -31,6 +31,11 @@ too large for Credential Manager is encrypted to your Windows account (DPAPI) be
 The first run creates a `.venv` folder and installs the requirements. After that, `Start.ps1`
 starts the Vault service (if it isn't running) and opens the tray app.
 
+### Updating
+
+Restart your PC before you run the new `Start.ps1`, so the old Vault service isn't still running.
+Your saved keys stay in Windows Credential Manager.
+
 ## First run
 
 1. Open the **Secrets** tab and click **Capture clipboard** (or paste a key). The Vault suggests a

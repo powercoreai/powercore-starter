@@ -13,7 +13,9 @@ if (-not (Test-Path -LiteralPath $venvPy)) {
 $port = if ($env:POWERCORE_VAULT_PORT) { $env:POWERCORE_VAULT_PORT } else { "18792" }
 $up = $false
 try { $up = (Invoke-WebRequest -UseBasicParsing -TimeoutSec 2 "http://127.0.0.1:$port/health").StatusCode -eq 200 } catch {}
-if (-not $up) {
+if ($up) {
+    Write-Host "A Vault service is already running. If you just updated, restart your PC and run this again."
+} else {
     Start-Process -FilePath $venvPy -ArgumentList "-m", "daemon" -WorkingDirectory $PSScriptRoot -WindowStyle Hidden
 }
 
