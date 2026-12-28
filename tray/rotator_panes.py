@@ -69,19 +69,19 @@ _MODEL_STATUS_UNTESTED = "?"
 _MODEL_STICKY_MARK = "★"
 
 # OK = chat-tested (✓ answered within 24 h · ✗ failing / cooling / stale · ? untested). The widths sum to
-# ~626 px so every column, Usage included, fits the 720x640 Vault window (tests/test_vault_fit.py).
+# ~658 px so every column, Usage included, fits the 720x640 Vault window (tests/test_vault_fit.py).
 MODEL_COLUMNS: tuple[tuple[str, str, int], ...] = (
     ("ok", "OK", 44),
-    ("provider", "Provider", 80),
+    ("provider", "Provider", 72),
     ("model", "Model", 88),
-    ("ctx", "Ctx", 52),
+    ("ctx", "Ctx", 46),
     ("cost", "$/M", 56),
     ("flags", "Flags", 44),
-    ("owner", "Owner", 60),
+    ("owner", "Owner", 52),
     ("stale", "Stale", 40),
-    ("exhausted", "Exhausted", 64),
-    ("usage", "Usage", 78),
-    ("lastok", "Last used", 120),
+    ("exhausted", "Exhausted", 58),
+    ("usage", "Usage", 70),
+    ("lastok", "Last used", 88),
 )
 
 STICKY_HELP = "always tried first. Auto ranks the rest by recent success"

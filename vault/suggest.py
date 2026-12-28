@@ -224,6 +224,9 @@ def suggest_project(
     """
     from vault.rotator.classify import classify_secret
 
+    # GitHub Models makes the classifier call these LLM keys, but a GitHub token belongs with GitHub.
+    if re.match(r"^(ghp_|gho_|github_pat_)", (value or "").strip(), re.I):
+        return "GitHub"
     key = normalize_key(key_name) if (key_name or "").strip() else ""
     if not key:
         key = suggest_key(value=value, page_url=page_url or "") or ""
@@ -243,7 +246,6 @@ def suggest_project(
 
     if (
         "GITHUB" in upper
-        or re.match(r"^(ghp_|gho_|github_pat_)", text, re.I)
         or "github.com" in url
         or "github.com" in ep
     ):
